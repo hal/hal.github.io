@@ -49,7 +49,7 @@ reload --host=master
 
 The URL depends on how you launch the console.
 
-If you don't want to bother with configuring URLs, use one of the images from [quay.io/halconsole/wildfly](https://quay.io/repository/halconsole/wildfly) or the scripts provided by [github.com/hal/wildfly](https://github.com/hal/wildfly). You get WildFly containers for each major version with preconfigured allowed origins ready to be used with the options below.
+If you don't want to bother with configuring URLs, use one of the images from [quay.io/halconsole/wildfly](https://quay.io/repository/halconsole/wildfly) or the scripts provided by [github.com/hal-legacy/wildfly](https://github.com/hal-legacy/wildfly). You get WildFly containers for each major version with preconfigured allowed origins ready to be used with the options below.
 
 ## Native Binary
 
