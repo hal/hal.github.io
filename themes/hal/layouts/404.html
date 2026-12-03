@@ -1,3 +1,14 @@
 {{ define "main" }}
+<script>
+    // Elemento moved to https://elemento-java.github.io/. Redirect legacy URLs
+    // like /elemento/builder-api.html or /elemento/apidocs/... to the new site.
+    (function () {
+        var legacy = /^\/elemento(\/|$)/;
+        if (legacy.test(location.pathname)) {
+            location.replace("https://elemento-java.github.io" +
+                location.pathname.replace(legacy, "/") + location.search + location.hash);
+        }
+    })();
+</script>
 <p class="lead text-center m-5">Page not found!</p>
 {{ end }}
