@@ -91,7 +91,7 @@ theme = "hal"
   name = "Elemento"
   parent = "related"
   weight = 120
-  url = "https://github.com/hal/elemento"
+  url = "https://github.com/elemento-java/elemento"
 [[menu.footer]]
   name = "Learn"
   identifier = "learn"

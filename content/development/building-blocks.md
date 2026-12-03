@@ -290,7 +290,7 @@ In domain mode with host 'master' and server 'server-one' selected, this results
 
 # Ballroom
 
-The ballroom module contains the core UI elements. This includes many different components from PatternFly like alerts, charts, dialogs, forms, list views, tables and wizards. Most of them are created using [Elemento's](https://github.com/hal/elemento) fluent API and can be seen as [custom elements](https://github.com/hal/elemento#custom-elements). In this context custom elements are a composite of HTML elements and/or other custom elements. They're ordinary classes which can hold state or register event handlers. The only requirement is to implement `IsElement<E extends HTMLElement>` and return the root element: 
+The ballroom module contains the core UI elements. This includes many different components from PatternFly like alerts, charts, dialogs, forms, list views, tables and wizards. Most of them are created using [Elemento's](https://github.com/elemento-java/elemento) fluent API and can be seen as [custom elements](https://github.com/elemento-java/elemento#custom-elements). In this context custom elements are a composite of HTML elements and/or other custom elements. They're ordinary classes which can hold state or register event handlers. The only requirement is to implement `IsElement<E extends HTMLElement>` and return the root element: 
 
 ```java
 public class Tabs implements IsElement<HTMLElement> {
