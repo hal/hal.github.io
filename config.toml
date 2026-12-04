@@ -60,12 +60,6 @@ theme = "hal"
   post = "far fa-comments"
   url = "https://wildfly.zulipchat.com"
 [[menu.external]]
-  name = "Gitter"
-  identifier = "gitter"
-  weight = 40
-  post = "fab fa-gitter"
-  url = "https://gitter.im/hal/console"
-[[menu.external]]
   name = "Issues"
   identifier = "issues"
   weight = 50
