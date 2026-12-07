@@ -6,9 +6,9 @@ icon: "/img/book.png"
 toc: true
 weight: 30
 ---
-The HAL management console features a rich user interface to configure, analyze and monitor the complete WildFly management model. The console uses six top level categories: homepage, deployments, configuration, runtime, patching and access control. In addition, HAL uses a header and footer to provide access to global features and give feedback about various states of WildFly and HAL.
+The HAL management console features a rich user interface to configure, analyze and monitor the complete WildFly management model. The console uses five top-level categories: homepage, deployments, configuration, runtime and access control. In addition, HAL uses a header and footer to provide access to global features and give feedback about various states of WildFly and HAL.
 
-This page gives a quick introduction to the main elements in the header and footer and the six top level categories. If you want to learn more about the most common use cases, take a look at the [recipes & how to]({{< relref "/documentation/howto/_index.md" >}}) or visit our [YouTube channel](https://www.youtube.com/channel/UCcXaCVPvmzgLz74FnzlWoSg/).
+This page gives a quick introduction to the main elements in the header and footer and the five top-level categories. If you want to learn more about the most common use cases, take a look at the [recipes & how to]({{< relref "/documentation/howto/_index.md" >}}) or visit our [YouTube channel](https://www.youtube.com/channel/UCcXaCVPvmzgLz74FnzlWoSg/).
 
 # Header
 
@@ -74,7 +74,7 @@ Once you've started macro recording, a pulsing icon in the footer will give you 
 
 When you're done recording, select "Stop Macro Recording" from the tools menu. Depending on the "Open In Editor" option the macro will be opened in the macro editor. You can always open the macro editor from the tools menu. The macro editor shows all recorded macros. Use the macro editor to see the recorded operations, to replay macros or to copy & paste the operations. The operations are shown as you would enter them in the CLI.
 
-Please note that uploads (i.e. deployments and patches) cannot be recorded as part of a macro. 
+Please note that uploads (e.g. deployments) cannot be recorded as part of a macro. 
 {{</ imgflow >}}
 
 {{< callout warning >}}
@@ -173,23 +173,11 @@ The existing screens have been improved and many new subsystems have been added 
 
 {{</ imgflow >}}
 
-# Patching
-
-The patching section is used to upload and manage patches. The method of applying a patch to WildFly depends on your installation method. If you installed WildFly using the ZIP or installer methods, you must use the ZIP-based patch management system. If you used RPMs to install WildFly on Red Hat Enterprise Linux, you must use RPM patches. 
-
-Before applying or rolling back a patch, you should back up your WildFly server, including all deployments and configuration files.
-                                                           
-Cumulative patches for a ZIP or Installer installation of WildFly are available to download from the Red Hat Customer Portal.
-                                                           
-For multiple WildFly hosts in a managed domain environment, individual hosts can be patched from your WildFly domain controller.
-                                                           
-In addition to applying a patch, you can also roll back the application of a patch.
-
 # Access Control
 
-WildFly introduces a Role Based Access Control scheme that allows different administrative users to have different sets of permissions to read and update parts of the management tree. This replaces the simple permission scheme used in JBoss AS 7, where anyone who could successfully authenticate to the management security realm would have all permissions.
+WildFly provides a role-based access control (RBAC) scheme that allows different administrative users to have different sets of permissions to read and update parts of the management tree.
 
-WildFly ships with two access control providers, the "simple" and the <a name="rbac">"rbac"</a> provider. The "simple" provider is the default and provides a permission scheme equivalent to the JBoss AS 7 behavior where any authenticated administrator has all permissions. The "rbac" provider gives the finer grained permission scheme that is the focus of this section.
+WildFly ships with two access control providers, the "simple" and the <a name="rbac">"rbac"</a> provider. The "simple" provider is the default and provides a permission scheme where any authenticated administrator has all permissions. The "rbac" provider gives the finer grained permission scheme that is the focus of this section.
 
 The access control scheme implemented by the "rbac" provider is based on seven standard roles. A role is a named set of permissions to perform one of the actions: addressing (i.e. looking up) a management resource, reading it, or modifying it. The different roles have constraints applied to their permissions that are used to determine whether the permission is granted.
 
@@ -209,7 +197,7 @@ Four roles are not given permissions for "security sensitive" items:
 
 Three roles are granted permissions for security sensitive items:
 
-- SuperUser – has all permissions. Equivalent to a JBoss AS 7 administrator.
+- SuperUser – has all permissions. Equivalent to an administrator under the "simple" provider.
 
 - Administrator – has all permissions except reading or writing resources related to the administrative audit logging system.
 

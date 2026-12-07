@@ -6,6 +6,10 @@ icon: "/img/shield.png"
 toc: true
 weight: 40
 ---
+{{< callout warning >}}
+This page describes the Keycloak adapter subsystem, which is deprecated. Newer WildFly versions secure the management console using the built-in `elytron-oidc-client` subsystem instead. See the [WildFly documentation](https://docs.wildfly.org/) for details.
+{{</ callout >}}
+
 When WildFly is configured to authenticate users with Keycloak SSO, HAL supports authentication as follows:
 
 - HAL redirects the login attempt to the Keycloak server and, if successful, redirects back to HAL.
@@ -19,19 +23,15 @@ The WildFly access control mechanism for managing users and roles should be disa
 **How to set up WildFly to use Keycloak authentication**
 
 - [How to install the Keycloak WildFly adapter binaries](https://www.keycloak.org/docs/latest/securing_apps/index.html#jboss-eap-wildfly-adapter)
-- [How to configure WildFly to enable Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting+Wildfly+Adminstration+Console+With+Keycloak)
-
 
 **Warning**
 
 - Authentication only works with standalone servers, as the WildFly Keycloak adapter doesn't support domain mode.
 
-
 # Login attempt
 
 {{< imgflow src="/img/documentation/keycloak-auth.png" float="right" >}}
 When users access the HAL management console, they are redirected to the Keycloak server, which presents the login form.
-
 
 {{</ imgflow >}}
 
@@ -52,7 +52,6 @@ If RBAC is not enabled, a warning at the top informs the user that there is no r
 The "Logout" option is available in the header.
 
 {{</ imgflow >}}
-
 
 # Account Profile
 
