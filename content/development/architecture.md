@@ -20,7 +20,6 @@ In a nutshell the console uses the following technical stack:
 - [GWT](http://www.gwtproject.org/) 
 - [GWTP](https://dev.arcbees.com/gwtp/)
 - [Elemento](https://github.com/elemento-java/elemento)
-- [RxGWT](https://github.com/intendia-oss/rxgwt)
 - [PouchDB](https://pouchdb.com/)
 - [PatternFly](https://www.patternfly.org/)
 

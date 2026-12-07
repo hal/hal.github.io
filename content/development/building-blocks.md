@@ -117,11 +117,19 @@ Another important building block is the interface `org.jboss.hal.config.Endpoint
 
 # Flow
 
-HAL runs in the browser. As such it uses a lot of (asynchronous) callbacks. We all know that nested callbacks are hard to read and maintain, and quickly lead to an anti-pattern better known as callback hell.
+HAL runs in the browser. As such it uses a lot of asynchronous calls. Nested callbacks are hard to read and maintain, and quickly lead to an anti-pattern better known as callback hell.
 
-One solution for this problem is to use reactive programming. Instead of using callbacks as arguments, methods return reactive classes like `Single<T>` or `Observable<T>`. With [RxGWT](https://github.com/intendia-oss/rxgwt) there's an implementation of RxJava available for GWT. At the moment it's still based on RxJava 1.x, but support for 2.x is in the works. 
+To avoid this, HAL uses [promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) (`elemental2.promise.Promise`). Many classes such as `org.jboss.hal.dmr.dispatch.Dispatcher` and `org.jboss.hal.core.CrudOperations` provide methods that return a `Promise<T>` instead of accepting a callback.
 
-HAL uses a reactive programming model in many classes to get rid of callbacks. You can find examples in `org.jboss.hal.dmr.dispatch.Dispatcher` and `org.jboss.hal.core.CrudOperations`. This really pays off when you want to execute several asynchronous operations in order. Therefore you can use the methods in `org.jboss.hal.flow.Flow` and the task interface `org.jboss.hal.flow.Task`.   
+Promises really pay off when you want to execute several asynchronous operations in order. For this, the module `hal-flow` provides the interface `org.jboss.hal.flow.Flow` with the following static methods:
+
+- `Flow.sequential(context, tasks)`: executes a list of tasks one after the other
+- `Flow.parallel(context, tasks)`: executes a list of tasks all at once
+- `Flow.repeat(context, task)`: executes a single task repeatedly as long as certain conditions are met
+
+A task implements the functional interface `org.jboss.hal.flow.Task<C extends FlowContext>`, which returns a `Promise<C>`. All tasks share a `org.jboss.hal.flow.FlowContext`, which provides a stack and a map to pass data between tasks, and a progress indicator. Use the shortcuts `context.resolve()`, `context.resolve(value)` and `context.resolve(key, value)` to push or put a value and return a resolved promise in one step, and `context.reject(error)` to return a rejected promise.
+
+Sequential and parallel flows fail fast by default. Use `failFast(false)` to execute all tasks regardless of errors, and `timeout(millis)` to limit the execution time of sequential flows. To process the result, you can either use the promise API (`then()`, `catch_()`, `finally_()`) or `subscribe()` to a callback that receives the context once all tasks have been executed.
 
 Say you want to add a system property only if it's not already there. You could implement this using the following code snippet:
 
@@ -130,31 +138,25 @@ Logger logger = ...;
 Dispatcher dispatcher = ...;
 ResourceAddress address = ResourceAddress.from("/system-property=foo");
 
-Task<FlowContext> check = context -> {
-    return dispatcher.execute(new Operation.Builder(address, READ_RESOURCE_OPERATION).build())
-            .doOnSuccess(result -> context.push(200))
-            .doOnError(exception -> context.push(404))
-            .toCompletable();
-};
+Task<FlowContext> check = context -> dispatcher.execute(new Operation.Builder(address, READ_RESOURCE_OPERATION).build())
+        .then(result -> context.resolve(200))
+        .catch_(error -> context.resolve(404));
 Task<FlowContext> add = context -> {
     int status = context.pop();
-    return status == 200 
-            ? Completable.complete() 
-            : dispatcher.execute(new Operation.Builder(address, ADD).build()).toCompletable();
+    return status == 200
+            ? context.resolve()
+            : dispatcher.execute(new Operation.Builder(address, ADD).build()).then(result -> context.resolve());
 };
 
-Flow.series(new FlowContext(Progress.NOOP), check, add).subscribe(new Outcome<FlowContext>() {
-        @Override
-        public void onError(FlowContext context, Throwable error) {
-            logger.error("Unable to create system property 'foo': {}", error.getMessage());
-        }
-
-        @Override
-        public void onSuccess(FlowContext flowContext) {
-            logger.info("System property 'foo' successfully created.");
-        }
-});
-``` 
+Flow.sequential(new FlowContext(Progress.NOOP), asList(check, add))
+        .subscribe(context -> {
+            if (context.successful()) {
+                logger.info("System property 'foo' successfully created.");
+            } else {
+                logger.error("Unable to create system property 'foo': {}", context.failureReason());
+            }
+        });
+```
 
 # DMR
 
@@ -205,11 +207,14 @@ dispatcher.execute(operation, result -> {
 ```
 
 **Dispatcher**\
-Executes operations against the management interface. You can execute normal and composite operations. There are signatures which use callbacks and RX variants which return `Single<CompositeResult>` or `Single<ModelNode>`. 
+Executes operations against the management interface. You can execute normal and composite operations. There are signatures which use callbacks and variants which return `Promise<CompositeResult>` or `Promise<ModelNode>`. 
 
 ```java
 dispatcher.execute(new Operation.Builder(ResourceAddress.root(), READ_RESOURCE_OPERATION).build())
-        .subscribe(payload -> logger.info("Root resource: {}", payload));
+        .then(payload -> {
+            logger.info("Root resource: {}", payload);
+            return null;
+        });
 
 dispatcher.execute(new Operation.Builder(ResourceAddress.root(), READ_RESOURCE_OPERATION).build(), 
         payload -> logger.info("Root resource: {}", payload));
@@ -218,7 +223,7 @@ dispatcher.execute(new Operation.Builder(ResourceAddress.root(), READ_RESOURCE_O
 {{< callout warning >}}
 **Payload != Response**
 
-Whether you use a callback or an RX type, please note that the model node passed to the callback or used in the RX type is *not* the full response, but just the `result` part of what you normally get when executing operations in the CLI:
+Whether you use a callback or a promise, please note that the model node passed to the callback or the promise is *not* the full response, but just the `result` part of what you normally get when executing operations in the CLI:
 
 ```
 [standalone@localhost:9990 /] :read-resource
@@ -286,7 +291,7 @@ ResourceAddress address = template.resolve(statementContext);
 ```  
 
 In domain mode with host 'master' and server 'server-one' selected, this results in the address
-`/host=master/server=server-one/subsystem=elytron`.
+`/host=primary/server=server-one/subsystem=elytron`.
 
 # Ballroom
 
@@ -336,7 +341,7 @@ The class `org.jboss.hal.core.CrudOperations` contains generic CRUD methods whic
 - Reset a (singleton) resource
 - Remove a (singleton) resource
  
-All in all there are over 60 different methods. Some methods just execute the underlying DMR operations, other methods also interact with the user by showing (confirmation) dialogs. Some methods use address templates, some resource addresses, some return RX types, others accept callbacks.  
+All in all there are over 60 different methods. Some methods just execute the underlying DMR operations, other methods also interact with the user by showing (confirmation) dialogs. Some methods use address templates, some resource addresses, some return promises, others accept callbacks.  
 
 # Finder
 
@@ -381,8 +386,8 @@ public class InterfaceColumn extends FinderColumn<NamedNode> {
                         InterfacePresenter.ROOT_TEMPLATE,
                         singletonList(INET_ADDRESS)))
                 .columnAction(columnActionFactory.refresh(Ids.INTERFACE_REFRESH))
-                .itemsProvider((context, callback) -> crud.readChildren(ResourceAddress.root(), INTERFACE,
-                        result -> callback.onSuccess(asNamedNodes(result))))
+                .itemsProvider(context -> crud.readChildren(ResourceAddress.root(), INTERFACE)
+                        .then(result -> Promise.resolve(asNamedNodes(result))))
                 .useFirstActionAsBreadcrumbHandler()
                 .onPreview(item -> new InterfacePreview(item, dispatcher, places))
         );
