@@ -7,7 +7,7 @@ tags:
 - runtime
 ---
 
-There is a feature to record all configuration changes to an in-memory log per host or server, it records any change performed on Wildfly, for example: deploy an application, add a datasource, change any configuration, add  any resource. This blog post will show how it works.
+There is a feature to record all configuration changes to an in-memory log per host or server. It records any change performed on WildFly, for example deploying an application, adding a datasource, changing any configuration or adding any resource. This blog post will show how it works.
 
 Notes:
 
@@ -18,7 +18,7 @@ Notes:
 
 ## What is a configuration change
 
-The `Configuration Change` is a JSON like structure:
+The `Configuration Change` is a JSON-like structure:
 ```
 {
     "operation-date" => "2018-07-17T20:42:27.728Z",
@@ -49,7 +49,7 @@ The `Configuration Change` is a JSON like structure:
 
 The change structure is:
 
-- Access Mechanism: The source api that issued the command, **native** is a native api call (jboss-cli.sh) or **HTTP**.
+- Access Mechanism: The source API that issued the command, **native** is a native api call (jboss-cli.sh) or **HTTP**.
 - Remote Address: The source network address of the client that originated the change.
 - Outcome: success or fail.
 - Operations: Each change may be a single operation or a collection of operations. 
@@ -59,13 +59,13 @@ The change structure is:
 
 ## Configuration changes in domain and standalone mode 
 
-For domain mode the feature `Configuration Changes` may be per host and per profile. The `Configuration Changes` per host, will log all changes performed on the specific host and the servers under it. The `Configuration Changes` per profile, will log any changes performed on the specific profile and the associated server. For Wildfly 13, HAL handle only the `Configuration Changes` per host, but current HAL version (to be released with Wildfly 14) also features `Configuration Changes` per profile.
+For domain mode the feature `Configuration Changes` may be per host and per profile. The `Configuration Changes` per host will log all changes performed on the specific host and the servers under it. The `Configuration Changes` per profile will log any changes performed on the specific profile and the associated servers. For WildFly 13, HAL handles only the `Configuration Changes` per host, but the current HAL version (to be released with WildFly 14) also features `Configuration Changes` per profile.
 
 For standalone mode, the `Configuration Changes` will log any change.
 
 ## Loading configuration changes panel
 
-Navigate to `Runtime` -> `Hosts` -> select a host, the click on the arrow to display de drop-down menu, then select **Configuration Changes** 
+Navigate to `Runtime` -> `Hosts` -> select a host, then click on the arrow to display the drop-down menu, then select **Configuration Changes** 
 
 {{< screenshot src="/img/blog/configuration-changes/cc-01.png" >}}
 
@@ -81,7 +81,7 @@ It shows the last change on top.
 
 ## Show configuration changes
 
-After a couple of changes there is the following entries, a detailed description of this view:
+After a couple of changes, the following entries are displayed. Here is a detailed description of this view:
 
 - Filter search results: On the top left, you can filter the results by:
  - outcome: valid values: failed, success
@@ -94,20 +94,20 @@ After a couple of changes there is the following entries, a detailed description
  - Remote address
  - Access Mechanism
  
-The *Access Mechanism* means the *native* comes from jboss-cli.sh or API calls, the HTTP is self explanatory.
+For the *Access Mechanism*, *native* means the change comes from jboss-cli.sh or API calls; *HTTP* is self-explanatory.
 
 On the top right, there are two action buttons:
 
 - Disable: Disable the *Configuration Changes*, it will remove the resource `/host=master/subsystem=core-management/service=configuration-changes`
 - Reload: Reload the configuration changes list, by calling `/host=master/subsystem=core-management/service=configuration-changes:list-changes()`
 
-After many changes are perfomed, there is a list of configuration changes.
+After many changes are performed, there is a list of configuration changes.
 
 {{< screenshot src="/img/blog/configuration-changes/cc-04.png" >}}
 
 For each item on the list, there is a button `View` to show the full individual change.
 
-If the change is large with many items, it will not be displayed right away, you must click on it to show, then the item will expand to show the change with more details.
+If the change is large with many items, it will not be displayed right away. Click on it and the item will expand to show the change with more details.
 
 {{< screenshot src="/img/blog/configuration-changes/cc-05.png" >}}
 
@@ -121,7 +121,7 @@ For any message, you can click on the `View` button on the right to show the ful
 
 ## Pagination
 
-On the bottom, there is a navigation bar to paginate the results
+At the bottom, there is a navigation bar to paginate the results
 
 {{< screenshot src="/img/blog/configuration-changes/cc-08.png" >}}
 

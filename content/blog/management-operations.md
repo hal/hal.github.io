@@ -5,7 +5,7 @@ description: "How to monitor active management operations and detect non-progres
 tags:
 - runtime
 ---
-A management operation is when any api client that connects to the Wildfly kernel and run operations to read from a running server or write a configuration. Examples of a management operation:
+A management operation is any operation that an API client connected to the WildFly kernel runs to read from a running server or to write configuration. Examples of a management operation:
 
 * Add a datasource.
 * Deploy an application.
@@ -15,15 +15,15 @@ A management operation is when any api client that connects to the Wildfly kerne
 
 The following tasks are not management operations:
 
-* A HTTP request from a browser to a deployed application.
-* An application sending a jms message.
+* An HTTP request from a browser to a deployed application.
+* An application sending a JMS message.
 * An application writing to a database.
 
-Wildfly modular kernel allows extensions (also know as subsystem) to read/write from/to management model, it can be configuration or runtime data (performance metrics, read-only, etc.). Those requests needs strict control over to not read or write bad data. These api requests are exposed as management operations for the administrator to inspect it and cancel it. 
+WildFly's modular kernel allows extensions (also known as subsystems) to read from and write to the management model. This can be configuration or runtime data (performance metrics, read-only data, etc.). These requests need strict control so that no bad data is read or written. They are exposed as management operations so that the administrator can inspect and cancel them. 
 
-If for some reason, a management operation from an unknown client IP is performing an operation, the administrator may cancel it.
+If, for some reason, a client with an unknown IP address is performing a management operation, the administrator may cancel it.
 
-Since Wildfly 13, HAL (Web Management Console) shows the running management operations in an user friendly way. A sample screen is:
+Since WildFly 13, HAL (Web Management Console) shows the running management operations in a user-friendly way. A sample screen is:
 
 {{< screenshot src="/img/blog/management-operations/mo-view.png" >}}
 
@@ -39,7 +39,7 @@ In standalone mode, navigate to `Runtime -> Server -> Monitor -> Management Oper
 
 ## API Client
 
-The API client is any program to remotely connect to the Wildfly management interface.
+The API client is any program that connects remotely to the WildFly management interface:
 
 * jboss-cli.sh
 * HAL
@@ -54,13 +54,13 @@ HAL displays the currently running operations.
 
 The example above shows the following information:
 
-* The green icon on the left, it is an ongoing management operation.
-* If it is a red icon, the operation is non progressing.
+* A green icon on the left indicates an ongoing management operation.
+* A red icon indicates a non-progressing operation.
 * Unique id of the management operation.
 * The status of the operation can be: executing, awaiting-other-operation, awaiting-stability, completing, rolling-back.
 * The address where the operation is running.
 * The operation name.
-* Access mechanism can be HTTP for a the web management console, "NATIVE" for jboss-cli.sh, JMX and IN_VM_USER.
+* Access mechanism can be HTTP for the web management console, "NATIVE" for jboss-cli.sh, JMX and IN_VM_USER.
 * Running time: Amount of time the operation has been executing.
 * Exclusive running time: Amount of time the operation has been executing with the exclusive operation execution lock held.
 
@@ -80,18 +80,18 @@ The administrator can cancel any operation, by clicking on the button "Cancel" o
 
 ## Non Progressing Operations
 
-There are operations that requires an exclusive lock, for example:
+There are operations that require an exclusive lock, for example:
 
 * Write data to the configuration xml file (host.xml, domain.xml, etc.).
-* A subsystem explicitly require an exclusive lock.
+* A subsystem explicitly requires an exclusive lock.
 * Deployments
 
 But most operations are not exclusive.
 
-If there is an operation that acquired the exclusive lock and is running for more than 15 seconds, it is flagged as non progressing.
-A non progressing operation, may cause problems to Wildfly, such as: slow performance, unable to read or write configuration or runtime data.
+If there is an operation that acquired the exclusive lock and has been running for more than 15 seconds, it is flagged as non-progressing.
+A non-progressing operation may cause problems in WildFly, such as slow performance or the inability to read or write configuration or runtime data.
 
-A example of a non progressing operation.
+An example of a non-progressing operation:
 
 {{< screenshot src="/img/blog/management-operations/mo-view-non-prog.png" >}}
 
@@ -105,7 +105,7 @@ If a non progressing operation was canceled, the notification shows the operatio
 
 ## Automatic Notification of Non Progressing Operation
 
-Starting in Wildfly 16, there is automatic notification in the header if there is an ongoing non progressig operation.
+Starting with WildFly 16, there is an automatic notification in the header if there is an ongoing non-progressing operation.
 
 {{< screenshot src="/img/blog/management-operations/mo-notification.png" >}}
 
@@ -115,7 +115,7 @@ The automatic notification is configurable in the settings dialog.
 
 The user can configure the following fields:
 
-* Poll time: The number of seconds to elapse for HAL to perform a remote network call to Wildfly management interface.
+* Poll time: The interval in seconds at which HAL polls the WildFly management interface.
 * Poll: Enables or disables the polling mechanism. 
 
 {{< screenshot src="/img/blog/management-operations/mo-settings.png" >}}

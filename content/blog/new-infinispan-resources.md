@@ -15,13 +15,13 @@ All of these resources are supported in the latest HAL version (3.0.3 and above)
 
 ## Remote Cache Container
 
-Remote cache containers are listed together with regular cache containers in the 'Cache Container' column. You can use the button drop down to add both remote and regular cache containers.
+Remote cache containers are listed together with regular cache containers in the 'Cache Container' column. You can use the drop-down button to add both remote and regular cache containers.
 
 {{< screenshot src="/img/blog/infinispan/remote-cache-container.png" >}}
 
 ## Scattered Cache
 
-All caches of the selected cache container are now displayed in their own column. To add a new cache select the cache type from the button drop down. Each cache provides a rich preview with the most important attributes. The list of caches includes the new scattered cache. 
+All caches of the selected cache container are now displayed in their own column. To add a new cache select the cache type from the drop-down button. Each cache provides a rich preview with the most important attributes. The list of caches includes the new scattered cache. 
 
 {{< screenshot src="/img/blog/infinispan/scattered-cache.png" >}}
 

@@ -16,7 +16,7 @@ To see session statistics please select a deployment under "Runtime / Server / W
 
 ## Session Attributes
 
-If you select a deployment and press "View", you can see more details about the deployment. This falls into three categories: 
+If you select a deployment and press "View", you can see more details about the deployment. These fall into three categories: 
 
 1. Sessions
 1. Servlets
