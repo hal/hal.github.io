@@ -6,9 +6,9 @@ icon: "/img/building.png"
 toc: true
 weight: 20
 ---
-HAL is a client side RIA without server side dependencies. It is a GWT application - which means it's written almost completely in Java. GWT is used to transpile the Java code into a bunch of JavaScript, HTML and CSS files. HAL also uses external JavaScript dependencies. These dependencies are managed using [NPM](https://npmjs.org/) and bundled using [Parcel](https://parceljs.org/). NPM and Parcel are integrated into the Maven build using the [`maven-frontend-plugin`](https://github.com/eirslett/frontend-maven-plugin). 
+HAL is a client-side RIA without server-side dependencies. It is a GWT application, which means it's written almost completely in Java. GWT is used to transpile the Java code into a bunch of JavaScript, HTML and CSS files. HAL also uses external JavaScript dependencies. These dependencies are managed using [NPM](https://npmjs.org/) and bundled using [Parcel](https://parceljs.org/). NPM and Parcel are integrated into the Maven build using the [`frontend-maven-plugin`](https://github.com/eirslett/frontend-maven-plugin). 
 
-We use the [model view presenter](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter) pattern and [GWTP](https://dev.arcbees.com/gwtp/) for its implementation. The main business logic resides in presenters like the [`DataSourcePresenter`](https://github.com/hal/console/blob/main/app/src/main/java/org/jboss/hal/client/configuration/subsystem/datasource/DataSourcePresenter.java). Presenters are responsible for holding state and talk to the management interface. The views are used to hold all UI related code. They leverage the [PatternFly](https://www.patternfly.org/) components and are implemented using [Elemento](https://github.com/elemento-java/elemento). Views register event handlers for user interaction and interact with the presenters. The model in this scenario are usually instances of [`ModelNode`](https://github.com/hal/console/blob/main/dmr/src/main/java/org/jboss/hal/dmr/ModelNode.java) which are the result of DMR operations. They're passed around between the presenters and views.
+We use the [model view presenter](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter) pattern and [GWTP](https://dev.arcbees.com/gwtp/) for its implementation. The main business logic resides in presenters like the [`DataSourcePresenter`](https://github.com/hal/console/blob/main/app/src/main/java/org/jboss/hal/client/configuration/subsystem/datasource/DataSourcePresenter.java). Presenters are responsible for holding state and talking to the management interface. The views are used to hold all UI-related code. They leverage the [PatternFly](https://www.patternfly.org/) components and are implemented using [Elemento](https://github.com/elemento-java/elemento). Views register event handlers for user interaction and interact with the presenters. The models in this scenario are usually instances of [`ModelNode`](https://github.com/hal/console/blob/main/dmr/src/main/java/org/jboss/hal/dmr/ModelNode.java) which are the result of DMR operations. They're passed around between the presenters and views.
 
 For more details about the different parts of the console and how they work together see [building blocks]({{< relref "/development/building-blocks.md" >}}).
 
@@ -26,7 +26,7 @@ In a nutshell the console uses the following technical stack:
 
 # Maven Modules
 
-HAL consists of many maven modules, each of which serves a specific purpose. Here's the list of the most important modules (a-z) and a quick description:
+HAL consists of many Maven modules, each of which serves a specific purpose. Here's the list of the most important modules (a-z) and a quick description:
 
 | Module                  | Description                                                                                                                      |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------|
@@ -38,7 +38,7 @@ HAL consists of many maven modules, each of which serves a specific purpose. Her
 | hal-console             | Main application containing the GWT [entry point](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsClient.html#creating) |
 | hal-core                | Core HAL API                                                                                                                     |
 | hal-db                  | Thin wrapper around [PouchDB](https://pouchdb.com/)                                                                              |
-| hal-dmr                 | DMR related code to execute operation, read results and work with model nodes                                                    |
+| hal-dmr                 | DMR-related code to execute operations, read results and work with model nodes                                                    |
 | hal-flow                | Execute asynchronous tasks in order                                                                                              |
 | hal-gwt-parent          | Parent POM for all GWT related modules                                                                                           |
 | hal-js                  | JavaScript related helper classes                                                                                                |
@@ -57,6 +57,6 @@ HAL consists of many maven modules, each of which serves a specific purpose. Her
     
 ## Dependencies
 
-Here's the dependency graph of the main maven modules and the main external dependencies as generated by the [`degraph-maven-plugin`](https://github.com/ferstl/depgraph-maven-plugin): 
+Here's the dependency graph of the main Maven modules and the main external dependencies as generated by the [`depgraph-maven-plugin`](https://github.com/ferstl/depgraph-maven-plugin): 
 
 {{< screenshot src="/img/development/dependency-graph.png" >}} 

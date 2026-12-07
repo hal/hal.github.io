@@ -12,7 +12,7 @@ This section describes the main building blocks and central concepts in HAL. The
 
 HAL uses [GIN](https://code.google.com/archive/p/google-gin/) for dependency injection. Although no longer actively developed, GIN is a stable and mature DI framework. In the long run we want to replace GIN with [Dagger](https://google.github.io/dagger/). But this requires a new GWTP version which currently depends on GIN.
 
-Dependencies in GIN are declared in classes which extend `com.google.gwt.inject.client.AbstractGinModule`. Here's an example from the maven module `hal-config`: 
+Dependencies in GIN are declared in classes which extend `com.google.gwt.inject.client.AbstractGinModule`. Here's an example from the Maven module `hal-config`: 
 
 ```java
 @GinModule
@@ -35,7 +35,7 @@ public class ConfigModule extends AbstractGinModule {
 }
 ```
 
-Most maven modules in HAL have their own GIN module. All GIN modules are annotated with `org.jboss.hal.spi.GinModule` and are collected by an annotation processor. This processor generates one composite GIN module which includes *all* other GIN modules: 
+Most Maven modules in HAL have their own GIN module. All GIN modules are annotated with `org.jboss.hal.spi.GinModule` and are collected by an annotation processor. This processor generates one composite GIN module which includes *all* other GIN modules: 
 
 ```java
 /*
@@ -53,11 +53,11 @@ public class CompositeModule extends AbstractGinModule {
 }
 ```
 
-This class is a good starting point to find out which classes are available for dependency injection. To use dependency injection in your classes use the annotation `javax.inject.Inject`. All classes bound in GIN modules, presenters, views and finder columns are available for dependency injection. We recommend to use constructor injection. 
+This class is a good starting point to find out which classes are available for dependency injection. To use dependency injection in your classes use the annotation `javax.inject.Inject`. All classes bound in GIN modules, presenters, views and finder columns are available for dependency injection. We recommend using constructor injection. 
 
 # Logging
 
-HAL uses the [SL4J](https://www.slf4j.org/) API for logging. Just declare a static logger instance in your class:
+HAL uses the [SLF4J](https://www.slf4j.org/) API for logging. Just declare a static logger instance in your class:
 
 ```java
 public class Dispatcher implements RecordingHandler {
@@ -68,7 +68,7 @@ public class Dispatcher implements RecordingHandler {
 }
 ```
 
-Log messages are printed to the browser console. In development mode the log level is set to `FINE`. But you can adjust the level using the request parameter `logLevel=<LEVEL>`, where level is one of the enum values from `java.util.logging.Level`: 
+Log messages are printed to the browser console. In development mode the log level is set to `FINE`, but you can adjust the level using the request parameter `logLevel=<LEVEL>`, where `<LEVEL>` is one of the enum values from `java.util.logging.Level`: 
 
 - SEVERE (highest value)
 - WARNING
@@ -101,7 +101,7 @@ In addition it has methods which return the following classes:
 Information about the console and its environment is available using the interface `org.jboss.hal.config.Environment`. It provides the following data:
 
 - HAL version
-- HAL build (community or product, ie. WildFly or JBoss EAP)
+- HAL build (community or product, i.e. WildFly or JBoss EAP)
 - supported locales
 
 Some information is only available after the console has been fully loaded: 
@@ -117,7 +117,7 @@ Another important building block is the interface `org.jboss.hal.config.Endpoint
 
 # Flow
 
-HAL runs in the browser. As such it uses a lot of (asynchronous) callbacks. We all know that nested callbacks are hard to read, maintain and quickly lead to an anti pattern better known as callback hell.
+HAL runs in the browser. As such it uses a lot of (asynchronous) callbacks. We all know that nested callbacks are hard to read and maintain, and quickly lead to an anti-pattern better known as callback hell.
 
 One solution for this problem is to use reactive programming. Instead of using callbacks as arguments, methods return reactive classes like `Single<T>` or `Observable<T>`. With [RxGWT](https://github.com/intendia-oss/rxgwt) there's an implementation of RxJava available for GWT. At the moment it's still based on RxJava 1.x, but support for 2.x is in the works. 
 
@@ -158,11 +158,11 @@ Flow.series(new FlowContext(Progress.NOOP), check, add).subscribe(new Outcome<Fl
 
 # DMR
 
-This section assumes you're familiar with the basic concepts of the WildFly management model. If not please read the [admin guide](https://docs.wildfly.org/Admin_Guide.html) in the WildFly documentation.
+This section assumes you're familiar with the basic concepts of the WildFly management model. If not, please read the [admin guide](https://docs.wildfly.org/Admin_Guide.html) in the WildFly documentation.
 
-The communication with the management interface, heavily relies on the [detyped management representation](https://docs.wildfly.org/Admin_Guide.html#Detyped_management_and_the_jboss-dmr_library) as defined in [JBoss DMR](https://github.com/jbossas/jboss-dmr). Due to restrictions in GWT (no threading, no IO) HAL comes with its own fork of JBoss DMR. It's a clone of the original code without all the pieces which don't make sense and don't work in GWT. 
+The communication with the management interface heavily relies on the [detyped management representation](https://docs.wildfly.org/Admin_Guide.html#Detyped_management_and_the_jboss-dmr_library) as defined in [JBoss DMR](https://github.com/jbossas/jboss-dmr). Due to restrictions in GWT (no threading, no IO) HAL comes with its own fork of JBoss DMR. It's a clone of the original code without all the pieces which don't make sense and don't work in GWT. 
 
-HAL adds a thin layer of more strongly typed classes on top of that. They all extend from `org.jboss.hal.dmr.ModelNode` so you don't lose the flexibility, but are more specific so that the the code becomes more readable. 
+HAL adds a thin layer of more strongly typed classes on top of that. They all extend from `org.jboss.hal.dmr.ModelNode` so you don't lose the flexibility, but are more specific so that the code becomes more readable. 
 
 **Operation**\
 Represents a DMR operation like `read-resource` or `add`. An operation always requires a resource address and the actual operation name. Optionally you can add parameters as key/value pairs. Operations should be built using the builder `org.jboss.hal.dmr.Operation.Builder`:
@@ -191,7 +191,7 @@ Represents a fully qualified DMR address ready to be put into a DMR operation. T
  with a name and a value for each segment. Implemented by `org.jboss.hal.dmr.ResourceAddress`. 
 
 **ModelNodeHelper**\
-Contains static helper methods related to model nodes. Some of them deal with reading deeply nested model nodes using a path seperated by "/":
+Contains static helper methods related to model nodes. Some of them deal with reading deeply nested model nodes using a path separated by "/":
 
 ```java
 Dispatcher dispatcher = ...;
@@ -205,7 +205,7 @@ dispatcher.execute(operation, result -> {
 ```
 
 **Dispatcher**\
-Executes operations against the management interface. You can execute normal and composite operations. There are signatures which use callbacks and RX variants which return `Single<CompositeResult>` resp. `Single<ModelNode>`. 
+Executes operations against the management interface. You can execute normal and composite operations. There are signatures which use callbacks and RX variants which return `Single<CompositeResult>` or `Single<ModelNode>`. 
 
 ```java
 dispatcher.execute(new Operation.Builder(ResourceAddress.root(), READ_RESOURCE_OPERATION).build())
@@ -218,7 +218,7 @@ dispatcher.execute(new Operation.Builder(ResourceAddress.root(), READ_RESOURCE_O
 {{< callout warning >}}
 **Payload != Response**
 
-Whether you use a callback or an RX type, please note that the model node passed to the callback resp. used in the RX type is *not* the full response, but just the `result` part of what you normally get when executing operations in the CLI:
+Whether you use a callback or an RX type, please note that the model node passed to the callback or used in the RX type is *not* the full response, but just the `result` part of what you normally get when executing operations in the CLI:
 
 ```
 [standalone@localhost:9990 /] :read-resource
@@ -244,7 +244,7 @@ HAL heavily relies on metadata from the resource descriptions. This data is used
 - The capabilities are used to build type-ahead combo boxes.
 - The security related information is used to filter form items and disable / enable buttons.
 
-The metadata must be present, before the UI is setup. That's why central classes like presenter proxies and finder columns can be annotated with `org.jboss.hal.spi.Requires`. This information is parsed by an annotation processor and made available as an implementation of `org.jboss.hal.meta.resource.RequiredResources`. Here's an example of the batch presenter:
+The metadata must be present before the UI is set up. That's why central classes like presenter proxies and finder columns can be annotated with `org.jboss.hal.spi.Requires`. This information is parsed by an annotation processor and made available as an implementation of `org.jboss.hal.meta.resource.RequiredResources`. Here's an example of the batch presenter:
 
 ```java
 public class BatchPresenter extends MbuiPresenter<BatchPresenter.MyView, BatchPresenter.MyProxy>
@@ -261,8 +261,8 @@ public class BatchPresenter extends MbuiPresenter<BatchPresenter.MyView, BatchPr
 
 When the user navigates to http://localhost:9990/#batch-jberet-configuration the following steps are executed:
 
-1. The required resources for the name token "batch-jberet-configuration" are looked up from the registry.
-1. The first and second level cache are checked whether the metadata is already present.
+1. The required resources for the name token "batch-jberet-configuration" are looked up in the registry.
+1. The first- and second-level caches are checked whether the metadata is already present.
 1. If not present, the DMR operation `/subsystem=batch-jberet:read-resource-description` is executed.
 1. The response is parsed and stored in the registries and caches. 
 
@@ -277,7 +277,7 @@ Use the class `MetadataRegistry` to get metadata for a given address template. T
 - `{selected.server-config}`: The selected server-config
 - `{selected.server}`: The selected server
 
-The values for these variables are stored in class `StatementContext` and updated as the user navigates through the console. The address template class has methods to resolve an template into a real resource address:
+The values for these variables are stored in class `StatementContext` and updated as the user navigates through the console. The address template class has methods to resolve a template into a real resource address:
 
 ```java
 StatementContext statementContext = ...;
@@ -319,7 +319,7 @@ public class Tabs implements IsElement<HTMLElement> {
         return root;
     }
 
-    // more methds...
+    // more methods...
 }
 ```
 
@@ -336,18 +336,18 @@ The class `org.jboss.hal.core.CrudOperations` contains generic CRUD methods whic
 - Reset a (singleton) resource
 - Remove a (singleton) resource
  
-All in all there are over 60 different methods. Some methods just execute the underlying DMR operations, other methods also interact with the user by showing (confirmation) dialogs. Some methods use address templates, some resource addresses, some return RX types others accept callbacks.  
+All in all there are over 60 different methods. Some methods just execute the underlying DMR operations, other methods also interact with the user by showing (confirmation) dialogs. Some methods use address templates, some resource addresses, some return RX types, others accept callbacks.  
 
 # Finder
 
 The finder is a central UI component in HAL. Each top level category (except the homepage) uses the finder for navigation. The finder manages a number of columns and one preview pane. In HAL there's only one finder instance which is used across the different top level categories. 
 
-Finder columns have an unique ID, a title, a number of optional actions and an item renderer which defines how the items of this column are rendered. All items of a column must be of the same type. Columns are self-contained and should not have references to other columns (only by ID).
+Finder columns have a unique ID, a title, a number of optional actions and an item renderer which defines how the items of this column are rendered. All items of a column must be of the same type. Columns are self-contained and should not have references to other columns (only by ID).
 
 If you want to implement your own column follow these steps:
 
 1. Extend from `org.jboss.hal.core.finder.FinderColumn<T>`. 
-1. Annotate your class with `org.jboss.hal.spi.Column` resp. `org.jboss.hal.spi.AsyncColumn`. 
+1. Annotate your class with `org.jboss.hal.spi.Column` or `org.jboss.hal.spi.AsyncColumn`. 
 1. Create an instance of `org.jboss.hal.core.finder.FinderColumn.Builder` and pass it to `super()`. The builder requires three mandatory parameters: 
     1. an instance to the finder instance
     1. an unique ID
@@ -456,7 +456,7 @@ In addition also the behaviour is very similar. The table has buttons to add and
 
 HAL can generate presenter and view implementations described by MBUI XML files. MBUI stands for **m**odel **b**ased **u**ser **i**nterface. The XML files use the [Relax NG](http://www.relaxng.org/) schema defined by [`MbuiView.rng`](https://raw.githubusercontent.com/hal/console/develop/spi/src/main/resources/org/jboss/hal/spi/MbuiView.rng). The code generation is triggered by an annotation processor.
 
-To implement a MBUI presenter / view you need the following compilation units:
+To implement an MBUI presenter / view you need the following compilation units:
 
 1. presenter which extends `MbuiPresenter<V extends MbuiView, Proxy_ extends ProxyPlace<?>>`
 1. abstract view annotated with `MbuiView` which implements `MbuiView<P extends MbuiPresenter>`
