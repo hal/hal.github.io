@@ -6,50 +6,50 @@ icon: "/img/shield.png"
 toc: true
 weight: 40
 ---
-When user configures Wildfly to authenticate user to Keycloak SSO, HAL supports the authentication the following way:
+When WildFly is configured to authenticate users with Keycloak SSO, HAL supports authentication as follows:
 
-- HAL redirects the login attempt to keycloak server, if successful redirect back to HAL.
-- Provide the logout option in HAL to call the logout page on keycloak. This is displayed under the username in the header section.
-- Displays basic Keycloak settings in the Access Control page.
-- Displays a link to user profile on Keycloak server.
-- Point the Access Control link in the Homepage to the Keycloak server URL.
+- HAL redirects the login attempt to the Keycloak server and, if successful, redirects back to HAL.
+- HAL provides a logout option that calls the Keycloak logout page. It is displayed under the username in the header.
+- HAL displays basic Keycloak settings on the Access Control page.
+- HAL displays a link to the user profile on the Keycloak server.
+- HAL points the Access Control link on the homepage to the Keycloak server URL.
 
-The Wildfly Access Control mechanism to manage users and roles should be disabled, because they are managed in Keycloak server. However RBAC continues to works in Wildfly to fine tune permission settings.
+The WildFly access control mechanism for managing users and roles should be disabled, because users and roles are managed in the Keycloak server. However, RBAC continues to work in WildFly to fine-tune permissions.
 
-**How to setup Wildfly to use Keycloak authentication**
+**How to set up WildFly to use Keycloak authentication**
 
-- [How to install Keycloak Wildfly Adapter binaries](https://www.keycloak.org/docs/latest/securing_apps/index.html#jboss-eap-wildfly-adapter)
-- [How to configure Wildfly to enable keycloak](https://docs.jboss.org/author/display/WFLY/Protecting+Wildfly+Adminstration+Console+With+Keycloak)
+- [How to install the Keycloak WildFly adapter binaries](https://www.keycloak.org/docs/latest/securing_apps/index.html#jboss-eap-wildfly-adapter)
+- [How to configure WildFly to enable Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting+Wildfly+Adminstration+Console+With+Keycloak)
 
 
 **Warning**
 
-- The authentication only works in standalone mode, as the wildfly keycloak adapter doesn't support domain mode yet.
+- Authentication only works with standalone servers, as the WildFly Keycloak adapter doesn't support domain mode.
 
 
 # Login attempt
 
 {{< imgflow src="/img/documentation/keycloak-auth.png" float="right" >}}
-When user wants to access HAL management console, it redirects to Keycloak server and presents the authentication form.
+When users access the HAL management console, they are redirected to the Keycloak server, which presents the login form.
 
 
 {{</ imgflow >}}
 
-# Access control
+# Access Control
 
 {{< imgflow src="/img/documentation/access-control-sso.png" float="left" >}}
 
-The Access Control top level menu, shows basic Keycloak settings:
+The Access Control top-level category shows basic Keycloak settings:
 
 - User information
-- Keycloak server url
+- Keycloak server URL
 - Keycloak account profile
 - Realm name
 - Realm public key
 
-If RBAC is not set, there is a warning at the top warning the user, there is no role based access control mechanism, and there is an option to enable it.
+If RBAC is not enabled, a warning at the top informs the user that there is no role-based access control and offers an option to enable it.
 
-Also, there is the "Logout" option in the header section.
+The "Logout" option is available in the header.
 
 {{</ imgflow >}}
 
@@ -58,14 +58,13 @@ Also, there is the "Logout" option in the header section.
 
 {{< imgflow src="/img/documentation/keycloak-acct-mgmt.png" float="right" >}}
 
-When user wants to view and edit basic user information on keycloak server, there is a link in the Access Control page, that redirects to Keycloak server.
-The page enables users to:
+To view and edit basic user information, use the link on the Access Control page, which redirects to the Keycloak account page. This page lets users:
 
 - Edit name and email.
 - Change password.
 - List all login sessions.
-- Logout from all sessions.
-- List keycloak application the user is entitled to log in.
+- Log out of all sessions.
+- List the Keycloak applications the user is entitled to log in to.
 
 {{</ imgflow >}}
 
@@ -73,7 +72,7 @@ The page enables users to:
 
 {{< imgflow src="/img/documentation/keycloak-subsystem.png" float="left" >}}
 
-The Keycloak adapter subsystem may be managed using hal model browser. It provides full management capabilities to keycloak adapter subsystem.
+The Keycloak adapter subsystem can be managed using the HAL model browser, which provides full management capabilities for the subsystem.
 
 {{</ imgflow >}}
 

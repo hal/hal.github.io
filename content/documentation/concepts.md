@@ -24,7 +24,7 @@ The finder is used as a primary way to navigate in HAL. All top level categories
 
 Columns are used to show both logical levels and resource hierarchies from the management model. Each column has a title, an optional set of actions and an optional filter. Columns contain items which are all of the same kind. Each item has a title, an optional status icon, an optional subtitle and a list of actions. Items in one column are ordered alphabetically by default. If supported by the column, you can pin frequently used items to stay at the top.  
 
-Selecting an item updates the preview pane. You can use the cursor keys for navigation inside and across columns. To execute the main action of an item press ↵ (enter). If more actions are available for an item use the dropdown to access them. Many items offer a different set of action depending on the state of the item (e.g. if a server is running, there won't be a 'Start' action).
+Selecting an item updates the preview pane. You can use the cursor keys for navigation inside and across columns. To execute the main action of an item, press ↵ (enter). If more actions are available for an item, use the dropdown to access them. Many items offer a different set of actions depending on the state of the item (e.g. if a server is running, there won't be a 'Start' action).
 {{</ imgflow >}}
 
 # Applications
@@ -33,7 +33,7 @@ Applications are views which use the full browser width. In general they are ope
 
 Applications normally modify the navigation in the header. Most applications show a breadcrumb in the header to easily navigate between items of the same kind. In addition an application can have its own navigation which is shown on the left hand side. This navigation is restricted to two levels. If an application needs more than two levels of navigation, an internal breadcrumb is used.   
 
-Besides that applications can show icons in the right area of the header. This is used by many applications which manage resources from the management model:
+Besides that, applications can show icons in the right area of the header. Many applications that manage resources from the management model use these icons:
 
 - <i class="fas fa-sitemap"></i> opens the resource in expert mode. The expert mode uses the generic [model browser]({{< relref "/documentation/manual.md#management-model" >}}) which shows all resources and attributes managed by the application. This might be useful in case the application does not yet include attributes which have been recently added to the management model.  
 

@@ -15,7 +15,7 @@ The first step to get started is to build HAL yourself. This requires creating a
 
 # Branches 
 
-All recent development happens in the branch `main`. There are additional [branches]({{< relref "/development/branches.md" >}}) mainly used for maintenance.
+All recent development happens in the `main` branch. There are additional [branches]({{< relref "/development/branches.md" >}}) mainly used for maintenance.
 
 # Get in Touch 
 
@@ -23,7 +23,7 @@ There are many ways to get in touch with us:
 
 {{< rawhtml >}}
 <ul class="fa-ul">
-  <li><span class="fa-li"><i class="far fa-envelope"></i></span>HAL is part of Wildfly and hence you can post questions to the <a href="https://groups.google.com/g/wildfly">WildFly user group.</a></li>
+  <li><span class="fa-li"><i class="far fa-envelope"></i></span>HAL is part of WildFly, so you can post questions to the <a href="https://groups.google.com/g/wildfly">WildFly user group</a>.</li>
   <li><span class="fa-li"><i class="far fa-comments"></i></span>You can also use <a href="https://www.zulipchat.com/">Zulip</a> for real-time communications. Join us in the <a href="https://wildfly.zulipchat.com">WildFly user room</a>.</li>
 </ul>
 {{< /rawhtml >}}
@@ -38,4 +38,4 @@ All HAL issues are tracked in the [JIRA](https://issues.jboss.org/browse/HAL). F
 
 # Submit a Pull Request
 
-We love pull requests! Submitting a pull request involves forking the GutHub project and creating branches. Please follow the steps in the [contribution guide](https://github.com/hal/console/blob/main/CONTRIBUTING.md).
+We love pull requests! Submitting a pull request involves forking the GitHub project and creating branches. Please follow the steps in the [contribution guide](https://github.com/hal/console/blob/main/CONTRIBUTING.md).
