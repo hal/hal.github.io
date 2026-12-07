@@ -71,7 +71,7 @@ theme = "hal"
   identifier = "issues"
   weight = 50
   post = "fas fa-bug"
-  url = "https://issues.jboss.org/projects/HAL/issues"
+  url = "https://redhat.atlassian.net/projects/HAL/issues"
 
 [[menu.footer]]
   name = "Related"
@@ -129,7 +129,7 @@ theme = "hal"
   name = "Submit a Bug"
   parent = "contribute"
   weight = 310
-  url = "https://issues.jboss.org/projects/HAL/issues"
+  url = "https://redhat.atlassian.net/projects/HAL/issues"
 [[menu.footer]]
   name = "Fork the Code"
   parent = "contribute"

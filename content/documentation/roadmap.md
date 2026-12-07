@@ -5,9 +5,9 @@ description: "Describes the roadmap of the HAL management console and its next g
 icon: "/img/arrows.png"
 weight: 60
 ---
-HAL is community-driven and as such the roadmap constantly evolves to reflect the users' needs and contributions. You can find a list of planned issues and feature requests in our [issue tracker](https://issues.redhat.com/projects/HAL/issues).
+HAL is community-driven and as such the roadmap constantly evolves to reflect the users' needs and contributions. You can find a list of planned issues and feature requests in our [issue tracker](https://redhat.atlassian.net/projects/HAL/issues).
 
-For more details take a look at the list of [bugs](https://issues.redhat.com/issues/?filter=12334684), [enhancements](https://issues.redhat.com/issues/?filter=12334686) and [feature requests](https://issues.redhat.com/issues/?filter=12334685). We're always happy for you to step in and [contribute]({{< relref "/documentation/contribute.md" >}}) in any way. 
+For more details take a look at the list of [bugs](https://redhat.atlassian.net/issues/?jql=project%20%3D%20HAL%20AND%20issuetype%20%3D%20%22Bug%22%20AND%20resolution%20%3D%20Unresolved%20ORDER%20BY%20created%20DESC), [enhancements](https://redhat.atlassian.net/issues/?jql=project%20%3D%20HAL%20AND%20issuetype%20%3D%20%22Enhancement%22%20AND%20resolution%20%3D%20Unresolved%20ORDER%20BY%20created%20DESC) and [feature requests](https://redhat.atlassian.net/issues/?jql=project%20%3D%20HAL%20AND%20issuetype%20%3D%20%22Feature%20Request%22%20AND%20resolution%20%3D%20Unresolved%20ORDER%20BY%20created%20DESC). We're always happy for you to step in and [contribute]({{< relref "/documentation/contribute.md" >}}) in any way. 
 
 # Next Generation
 

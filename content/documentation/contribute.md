@@ -30,10 +30,10 @@ There are many ways to get in touch with us:
 
 # File an Issue
 
-All HAL issues are tracked in the [JIRA](https://issues.jboss.org/browse/HAL). Feel free to raise an issue, whether it's a bug report or a request for enhancement.
+All HAL issues are tracked in the [JIRA](https://redhat.atlassian.net/browse/HAL). Feel free to raise an issue, whether it's a bug report or a request for enhancement.
 
 <ul class="fa-ul">
-  <li><span class="fa-li"><i class="fas fa-bug"></i></span><a href="https://issues.redhat.com/browse/HAL">https://issues.redhat.com/browse/HAL</a>
+  <li><span class="fa-li"><i class="fas fa-bug"></i></span><a href="https://redhat.atlassian.net/browse/HAL">https://redhat.atlassian.net/browse/HAL</a>
 </ul>
 
 # Submit a Pull Request
