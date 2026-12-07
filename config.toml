@@ -42,6 +42,11 @@ theme = "hal"
   identifier = "blog"
   weight = 50
   url = "/blog/"
+[[menu.global]]
+  name = "Foundation"
+  identifier = "foundation"
+  weight = 60
+  url = "/foundation/"
 
 [[menu.external]]
   name = "Youtube"
@@ -106,6 +111,11 @@ theme = "hal"
   parent = "learn"
   weight = 220
   url = "/documentation/roadmap/"
+[[menu.footer]]
+  name = "Foundation (halOP & halOS)"
+  parent = "learn"
+  weight = 230
+  url = "/foundation/"
 [[menu.footer]]
   name = "Contribute"
   identifier = "contribute"
