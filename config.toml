@@ -1,7 +1,7 @@
 baseURL = "https://hal.github.io/"
 description = "HAL is the project name of the management console used in WildFly and JBoss EAP"
 enableGitInfo = true
-languageCode = "en-us"
+locale = "en-us"
 paginate = 7
 pluralizeListTitles = false
 pygmentsCodefences = true
