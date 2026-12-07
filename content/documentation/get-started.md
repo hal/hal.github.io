@@ -29,9 +29,9 @@ The standalone mode has some advantages over the traditional mode:
 
 ## Prerequisites
 
-The console uses the [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) to talk to the management interface of a running WildFly instance. When the console is started on its own, the origins of HAL and WildFly are different, and we need to tell WildFly that HAL is allowed to make requests to the management interface (see [CORS policies](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) for more details).
+The console uses the [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) to talk to the management interface of a running WildFly instance. When the console is started on its own, the origins of HAL and WildFly are different, and we need to tell WildFly that HAL is allowed to make requests to the management interface (see [CORS policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) for more details).
 
-To do this we can add URLs as an allowed origins to the http(s) management interface. Open the WildFly CLI and execute the following command:
+To do this, add URLs as allowed origins to the http(s) management interface. Open the WildFly CLI and execute the following command:
 {{</ imgflow >}}
 
 **Standalone Mode**
@@ -40,16 +40,19 @@ To do this we can add URLs as an allowed origins to the http(s) management inter
 /core-service=management/management-interface=http-interface:list-add(name=allowed-origins,value=<url>)
 reload
 ```
+
 **Domain Mode**
 
 ```shell
-/host=master/core-service=management/management-interface=http-interface:list-add(name=allowed-origins,value=<url>)
-reload --host=master
-``` 
+/host=primary/core-service=management/management-interface=http-interface:list-add(name=allowed-origins,value=<url>)
+reload --host=primary
+```
+
+Replace `primary` with the name of your domain controller (older WildFly versions use `master`).
 
 The URL depends on how you launch the console.
 
-If you don't want to bother with configuring URLs, use one of the images from [quay.io/halconsole/wildfly](https://quay.io/repository/halconsole/wildfly) or the scripts provided by [github.com/hal-legacy/wildfly](https://github.com/hal-legacy/wildfly). You get WildFly containers for each major version with preconfigured allowed origins ready to be used with the options below.
+If you don't want to bother with configuring URLs, use one of the images from [quay.io/halconsole/wildfly](https://quay.io/repository/halconsole/wildfly). You get WildFly containers for each major version with preconfigured allowed origins ready to be used with the options below.
 
 ## Native Binary
 
@@ -59,17 +62,17 @@ HAL is available as a native binary for Linux, macOS and Windows. You can downlo
 halconsole-<version>-macos
 ```
 
-The native binary listens on port 9090 by default. If you want to listen on a different port, use `-Dquarkus.http.port=<port>` to change the port. Then add https://localhost:\<port\> as an allowed origin.
+The native binary listens on port 9090 by default. If you want to listen on a different port, use `-Dquarkus.http.port=<port>` to change the port. Then add http://localhost:\<port\> as an allowed origin.
 
 ## Container
 
 Another option is to use the container image from [quay.io/halconsole/hal](https://quay.io/repository/halconsole/hal). Start the container using
 
 ```shell
-docker run quay.io/halconsole/hal
+docker run --publish 9090:9090 quay.io/halconsole/hal
 ```
 
-The container publishes port 9090 by default. If you want to listen to a different port, use `--publish <port>:9090`. Then add https://localhost:\<port\> as an allowed origin.
+The console listens on port 9090 inside the container. To use a different local port, use `--publish <port>:9090`. Then add http://localhost:\<port\> as an allowed origin.
 
 ## Online
 
@@ -78,14 +81,14 @@ Finally, the latest stable version of HAL is also available at GitHub:
 1. Add https://hal.github.io as an allowed origin
 1. Open https://hal.github.io/console/
 
-GitHub Pages are served over HTTPS, so you need to [secure the management interface](https://docs.wildfly.org/26/WildFly_Elytron_Security.html#enable-one-way-ssltls-for-the-management-interfaces) as well. Please note that if you're using a self-signed key store you might need to open the local management interface in the browser and accept the unsafe certificate once before you can use it with HAL.
+GitHub Pages are served over HTTPS, so you need to [secure the management interface](https://docs.wildfly.org/42/WildFly_Elytron_Security.html#enable-one-way-ssltls-for-the-management-interfaces) as well. Please note that if you're using a self-signed key store you might need to open the local management interface in the browser and accept the unsafe certificate once before you can use it with HAL.
 
 {{< callout info >}}
-The link above points to the documentation for WildFly 26 (time of writing). To find the most recent version
+The link above points to the documentation for WildFly 42. To find the documentation for another version
 
 1. open https://docs.wildfly.org/
-1. choose the latest version
-1. open the "Security Guide"
+1. choose your version
+1. open "WildFly Elytron Security"
 1. go to section "Configure SSL/TLS"
 1. find the subsection "Enable One-way SSL/TLS for the Management Interfaces"
 {{< /callout >}}

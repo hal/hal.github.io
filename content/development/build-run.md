@@ -60,11 +60,11 @@ GWT comes with a so-called development mode. In this mode a local server is star
 reload
 ```
 
-resp.
+or, in domain mode:
 
 ```shell
-/host=master/core-service=management/management-interface=http-interface:list-add(name=allowed-origins,value=http://localhost:8888)
-reload --host=master
+/host=primary/core-service=management/management-interface=http-interface:list-add(name=allowed-origins,value=http://localhost:8888)
+reload --host=primary
 ``` 
 
 To run the console in development mode, build and install all artifacts once using `mvn install` from the base directory. The GWT application is located in the `app` folder. Use
