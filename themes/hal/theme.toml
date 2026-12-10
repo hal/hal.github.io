@@ -3,7 +3,7 @@
 
 name = "HAL"
 license = "Apache 2"
-licenselink = "https://github.com/hal/site/blob/master/themes/hal/LICENSE.txt"
+licenselink = "https://github.com/hal/hal.github.io/blob/main/themes/hal/LICENSE.txt"
 description = "Theme for the HAL website"
 homepage = "https://hal.github.io/"
 min_version = "0.36"
